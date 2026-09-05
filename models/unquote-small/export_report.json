@@ -1,0 +1,12 @@
+{
+  "fp32": {
+    "max_abs_diff": 3.0517578125e-05,
+    "torch_ms_per_msg": 14.88,
+    "onnx_ms_per_msg": 6.79
+  },
+  "int8": {
+    "max_abs_diff": 0.20016860961914062,
+    "torch_ms_per_msg": 16.21,
+    "onnx_ms_per_msg": 3.39
+  }
+}

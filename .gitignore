@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Fetched archives and derived corpora: rebuild with scripts/build_dataset.py
+data/raw/
+data/processed/
+
+# Model weights live on the Hugging Face Hub (scripts/export.py --push), not
+# in git. Everything needed to *reproduce* them is tracked: config, the fitted
+# gate, the calibration sweep, metrics, and the tokenizer.
+models/**/*.pt
+models/**/*.onnx
+models/**/*.onnx.data
+models/**/*.npy
+models/**/*.bin
+models/**/*.safetensors
+
+# Run artefacts
+logs/
+nohup.out

@@ -1,0 +1,15 @@
+{
+  "vocab_size": 260,
+  "d_line": 192,
+  "d_model": 256,
+  "n_line_layers": 1,
+  "n_doc_layers": 4,
+  "n_heads": 4,
+  "max_tokens_per_line": 32,
+  "max_lines": 512,
+  "dropout": 0.1,
+  "n_features": 88,
+  "n_zones": 8,
+  "conv_kernel": 3,
+  "n_pos_buckets": 64
+}

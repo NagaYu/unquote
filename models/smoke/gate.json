@@ -1,0 +1,61 @@
+{
+  "config": {
+    "blank_run_policy": "inherit",
+    "default_threshold": 0.94,
+    "thresholds": {
+      "ATTRIBUTION": 0.64,
+      "AUTOREPLY": 0.355,
+      "DISCLAIMER": 0.0,
+      "FORWARD_HEADER": 0.29,
+      "MOBILE_FOOTER": 0.0,
+      "QUOTE": 0.94,
+      "SIGNATURE": 0.77
+    }
+  },
+  "fit_report": {
+    "achieved": {
+      "body_lines_lost": 0.0,
+      "body_lines_total": 1315.0,
+      "body_loss": 0.0,
+      "body_loss_macro": 0.0,
+      "chars_removed": 462.0,
+      "chars_total": 3274.0,
+      "lines_removed": 462.0,
+      "lines_total": 3274.0,
+      "reduction_chars": 0.14111178985949907,
+      "reduction_lines": 0.14111178985949907,
+      "token_reduction": 0.14111178985949907
+    },
+    "blank_run_policy": "inherit",
+    "global_threshold": 0.94,
+    "grid_size": 201,
+    "keep": [
+      "BODY"
+    ],
+    "n_lines": 3274,
+    "n_messages": 60,
+    "passes": 2,
+    "reduction_basis": "lines",
+    "reference_keep_everything": {
+      "body_loss": 0.0,
+      "token_reduction": 0.0
+    },
+    "reference_trust_everything": {
+      "body_loss": 0.5923954372623574,
+      "token_reduction": 0.7614538790470373
+    },
+    "target_body_loss": 0.0,
+    "thresholds": {
+      "ATTRIBUTION": 0.64,
+      "AUTOREPLY": 0.355,
+      "DISCLAIMER": 0.0,
+      "FORWARD_HEADER": 0.29,
+      "MOBILE_FOOTER": 0.0,
+      "QUOTE": 0.94,
+      "SIGNATURE": 0.77
+    }
+  },
+  "kind": "conservative_gate",
+  "scaler": null,
+  "version": 1
+}

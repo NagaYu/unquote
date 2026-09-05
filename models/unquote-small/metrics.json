@@ -1,0 +1,18 @@
+{
+  "validation": {
+    "BODY": 0.9839645717757278,
+    "QUOTE": 0.987706884144879,
+    "ATTRIBUTION": 0.9620991253644315,
+    "SIGNATURE": 0.9339669834917459,
+    "DISCLAIMER": 0.9333333333333332,
+    "MOBILE_FOOTER": 0.9380234505862646,
+    "AUTOREPLY": 1.0,
+    "FORWARD_HEADER": 0.9457777777777778,
+    "MACRO": 0.9606090158092699,
+    "body_loss_rate": 0.009484870005732428
+  },
+  "n_params": 31060041,
+  "preset": "small",
+  "steps": 3036,
+  "include_lexical": true
+}
