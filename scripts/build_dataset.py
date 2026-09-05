@@ -421,7 +421,7 @@ def build_name_index(rows: Sequence[Dict]) -> Dict[str, List[str]]:
     """Index every author name in the corpus by its individual tokens.
 
     Scrubbing only a message's own ``From`` name is not enough: an attribution
-    line ("Dmitry Gutov wrote:") and a quoted signature name a *different*
+    line ("Alex Kestrel wrote:") and a quoted signature name a *different*
     person, and those names appear throughout an archive. This index lets us
     find, cheaply, which known participants a given message mentions, so all of
     them can be replaced rather than just the sender.

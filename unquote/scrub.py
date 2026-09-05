@@ -72,7 +72,7 @@ _NOT_A_NAME = {
 }
 
 # Allow a stray dot straight after "@": public archives really do contain
-# "dmitry@.gutov.dev", and a malformed address is still an address.
+# "alex@.kestrel.dev", and a malformed address is still an address.
 _EMAIL_RE = re.compile(r"\b[\w.+-]{1,64}@\.?[\w-]{1,63}(?:\.[\w-]{1,63})+\b")
 
 #: Addresses obfuscated by the archive software to defeat scrapers. These are

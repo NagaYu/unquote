@@ -34,6 +34,11 @@ metrics:
 
 # Unquote
 
+[![tests](https://github.com/NagaYu/unquote/actions/workflows/ci.yml/badge.svg)](https://github.com/NagaYu/unquote/actions/workflows/ci.yml)
+[![model on HF](https://img.shields.io/badge/%F0%9F%A4%97%20model-unquote--small-yellow)](https://huggingface.co/NagaYu/unquote-small)
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
+
 **Strip the quoted history off an email without ever eating the part you wrote.**
 
 Quoted replies, signatures and legal boilerplate are most of a mail thread and
@@ -184,12 +189,12 @@ Measured on **1,200 held-out messages** from `data/processed/test.jsonl` (synthe
 
 | System | body loss ↓ | msgs w/ loss | macro F1 ↑ | SIGNATURE F1 | token reduction | ms/msg |
 |---|---|---|---|---|---|---|
-| talon *(rule-based standard)* | **4.178%** | 119/1200 | 0.592 | 0.455 | 38.2% | 0.45 |
-| email-reply-parser *(rule-based)* | **8.207%** | 140/1200 | 0.719 | 0.367 | 47.5% | 0.09 |
-| **Unquote (fp32, gated)** | **0.008%** | 2/1200 | 0.844 | 0.429 | 35.9% | 17.81 |
-| **Unquote (int8 ONNX)** | **0.008%** | 2/1200 | 0.844 | 0.429 | 35.9% | 6.42 |
-| Unquote (fp32, gate off) | **1.176%** | 111/1200 | 0.951 | 0.897 | 42.3% | 17.84 |
-| Unquote heuristic *(no weights — not the model)* | **1.481%** | 195/1200 | 0.554 | 0.625 | 40.5% | 1.86 |
+| talon *(rule-based standard)* | **4.178%** | 119/1200 | 0.592 | 0.455 | 38.2% | 0.54 |
+| email-reply-parser *(rule-based)* | **8.207%** | 140/1200 | 0.719 | 0.367 | 47.5% | 0.10 |
+| **Unquote (fp32, gated)** | **0.008%** | 2/1200 | 0.844 | 0.429 | 35.9% | 17.65 |
+| **Unquote (int8 ONNX)** | **0.008%** | 2/1200 | 0.844 | 0.429 | 35.9% | 6.43 |
+| Unquote (fp32, gate off) | **1.176%** | 111/1200 | 0.951 | 0.897 | 42.3% | 18.98 |
+| Unquote heuristic *(no weights — not the model)* | **0.243%** | 23/1200 | 0.337 | 0.123 | 37.2% | 2.13 |
 
 `body loss` is the fraction of true `BODY` lines a system would delete — the number that decides whether a cleaner is safe to run unattended. Everything else is secondary to it.
 
@@ -202,7 +207,7 @@ Measured on **1,200 held-out messages** from `data/processed/test.jsonl` (synthe
 | **Unquote (fp32, gated)** | 0.823 | 0.873 | 0.874 | 0.906 | 0.914 | 0.899 | 0.866 | 0.846 | 0.873 | 0.879 |
 | **Unquote (int8 ONNX)** | 0.825 | 0.873 | 0.879 | 0.905 | 0.914 | 0.899 | 0.866 | 0.846 | 0.874 | 0.878 |
 | Unquote (fp32, gate off) | 0.955 | 0.973 | 0.969 | 0.997 | 0.984 | 0.973 | 0.948 | 0.964 | 0.975 | 0.989 |
-| Unquote heuristic *(no weights — not the model)* | 0.366 | 0.539 | 0.301 | 0.591 | 0.360 | 0.401 | 0.377 | 0.360 | 0.416 | 0.407 |
+| Unquote heuristic *(no weights — not the model)* | 0.229 | 0.226 | 0.266 | 0.411 | 0.252 | 0.265 | 0.194 | 0.255 | 0.256 | 0.230 |
 | *messages* | 31 | 37 | 36 | 35 | 34 | 31 | 30 | 27 | 27 | 25 |
 
 Rule-based extractors are tuned on English rule tables; the structural model has no such centre of gravity.
@@ -218,7 +223,7 @@ Plotted on the synthetic split on purpose: its labels are correct by constructio
 | **Unquote (fp32, gated)** | 0.823 | 0.882 | -0.059 |
 | **Unquote (int8 ONNX)** | 0.825 | 0.883 | -0.058 |
 | Unquote (fp32, gate off) | 0.955 | 0.975 | -0.020 |
-| Unquote heuristic *(no weights — not the model)* | 0.366 | 0.420 | -0.054 |
+| Unquote heuristic *(no weights — not the model)* | 0.229 | 0.264 | -0.035 |
 
 ### Under damage
 
@@ -231,7 +236,7 @@ Hard-wrapping at 72 columns, destroyed and multiplied quote markers, HTML-to-tex
 | **Unquote (fp32, gated)** | 0.832 | 0.805 | +0.027 | 0.060% |
 | **Unquote (int8 ONNX)** | 0.831 | 0.806 | +0.026 | 0.060% |
 | Unquote (fp32, gate off) | 0.951 | 0.949 | +0.002 | 1.544% |
-| Unquote heuristic *(no weights — not the model)* | 0.654 | 0.319 | +0.335 | 3.176% |
+| Unquote heuristic *(no weights — not the model)* | 0.413 | 0.201 | +0.212 | 1.366% |
 
 ### Synthetic vs real mail
 
@@ -242,7 +247,7 @@ Hard-wrapping at 72 columns, destroyed and multiplied quote markers, HTML-to-tex
 | **Unquote (fp32, gated)** | 0.880 | 0.436 | 0.000% |
 | **Unquote (int8 ONNX)** | 0.880 | 0.433 | 0.000% |
 | Unquote (fp32, gate off) | 0.972 | 0.726 | 1.332% |
-| Unquote heuristic *(no weights — not the model)* | 0.440 | 0.847 | 1.239% |
+| Unquote heuristic *(no weights — not the model)* | 0.252 | 0.487 | 0.072% |
 
 ⚠︎ On real mail, `SIGNATURE`/`DISCLAIMER`/`ATTRIBUTION`/`MOBILE_FOOTER`/`AUTOREPLY`/`FORWARD_HEADER` gold labels are pattern-derived and therefore circular for rule-based comparison; `QUOTE`/`BODY` come from parent-message alignment and are not. See `DATA_PROTOCOL.md`.
 
@@ -341,7 +346,7 @@ archive, so every real message is scrubbed before it is written or pushed:
 * phone numbers → the `+1-555-01xx` fictional range
 * postal addresses → invented streets
 * **every participant's name → a synthetic name.** Scrubbing only the sender is
-  not enough: an attribution line (`Dmitry Gutov wrote:`) and a quoted signature
+  not enough: an attribution line (`Alex Kestrel wrote:`) and a quoted signature
   name a *different* person. The builder indexes every `From` display name in the
   corpus, finds which known participants each message actually mentions, and
   replaces all of them. The first version of the scrubber missed this and leaked
@@ -435,9 +440,36 @@ loss is the wrong trade here, so it lives in the transition prior instead.
 
 ## Install
 
+Inference only — no torch, no downloads, works immediately:
+
 ```bash
+pip install "unquote @ git+https://github.com/NagaYu/unquote"
+```
+
+That gives you the CLI and `ZoneTagger.heuristic()`. To run the **trained**
+model you also need the inference extra and the checkpoint:
+
+```bash
+pip install "unquote[export] @ git+https://github.com/NagaYu/unquote"
+```
+
+```python
+from unquote import ZoneTagger
+tagger = ZoneTagger.from_pretrained("NagaYu/unquote-small")   # pulls from the Hub
+print(tagger.clean(raw_email))
+```
+
+Optional extras: `train` (torch, tokenizers, datasets), `bench` (talon,
+email-reply-parser, matplotlib), `app` (gradio), `dev` (pytest). For everything:
+
+```bash
+git clone https://github.com/NagaYu/unquote && cd unquote
 pip install -e ".[train,export,bench,app,dev]"
 ```
+
+> `from_pretrained` falls back to the weight-free heuristic backend, with a
+> logged warning, if a checkpoint cannot be loaded. Check
+> `prediction.meta["backend"]` if you need to be certain which one ran.
 
 ## Reproduce
 

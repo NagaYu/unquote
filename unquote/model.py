@@ -336,8 +336,27 @@ class HeuristicBackend(TaggerBackend):
         for feat, zone, score in HEURISTIC_WEIGHTS:
             w[idx[feat], int(zone)] += score
         self._w = w
+        # Zones that must be *earned*.  Without these, a line with no evidence
+        # either way scores 0 for every non-BODY zone, and the transition prior
+        # (ATTRIBUTION -> QUOTE is +3.0) is then enough to relabel a perfectly
+        # ordinary body line as ATTRIBUTION just because a quote follows it.
+        # Observed on short Arabic/Thai/Hebrew messages, where none of the
+        # Latin-shaped BODY cues fire: the body line was being deleted.
+        # A zone now needs its own positive evidence to overcome this floor.
         self._bias = np.zeros(NUM_ZONES, dtype=np.float32)
         self._bias[int(Zone.BODY)] = 2.0        # BODY is the safe default
+        # Magnitude tuned on 400 held-out messages: -1.5 already fixes the
+        # non-Latin case completely (4/4 probes) and cuts body loss from 1.29%
+        # to 0.37%. Heavier floors (-2.5, -4.0, -5.0) buy no further safety and
+        # cost macro F1 (0.376 -> 0.282): the floor only has to outweigh the
+        # +3.0 ATTRIBUTION -> QUOTE transition prior, not bury it.
+        self._bias[int(Zone.ATTRIBUTION)] = -1.5
+        self._bias[int(Zone.FORWARD_HEADER)] = -1.5
+        self._bias[int(Zone.AUTOREPLY)] = -2.5
+        self._bias[int(Zone.DISCLAIMER)] = -1.5
+        self._bias[int(Zone.MOBILE_FOOTER)] = -1.5
+        self._bias[int(Zone.SIGNATURE)] = -1.5
+        self._bias[int(Zone.QUOTE)] = -1.0
 
     def emissions(self, lines: Sequence[str]) -> np.ndarray:
         """Score lines by a documented linear combination of structural features.

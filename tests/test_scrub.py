@@ -97,7 +97,7 @@ import pytest
 
 
 @pytest.mark.parametrize("text", [
-    "Report forwarded to casouri <at> gmail.com:",
+    "Report forwarded to jparker <at> mailhost.com:",
     "Contact alice (at) example-corp dot com",
     "or bob AT foo DOT org.",
     "reach me at someone [at] company dot net",
@@ -108,10 +108,10 @@ def test_obfuscated_addresses_are_scrubbed(text):
 
 
 def test_malformed_address_is_still_scrubbed():
-    """Real archive data contains 'dmitry@.gutov.dev'; a broken address is
+    """Real archive data contains 'alex@.kestrel.dev'; a broken address is
     still an address."""
-    out, stats = PIIScrubber().scrub_text("mail dmitry@.gutov.dev now")
-    assert "gutov" not in out and stats.emails == 1
+    out, stats = PIIScrubber().scrub_text("mail alex@.kestrel.dev now")
+    assert "kestrel" not in out and stats.emails == 1
 
 
 @pytest.mark.parametrize("text", [
@@ -139,7 +139,7 @@ def test_generic_display_name_tokens_are_not_treated_as_names():
 
 def test_addresses_are_scrubbed_before_names():
     """A name inside an address must not be rewritten into a broken address."""
-    out, _ = PIIScrubber().scrub_text("Dmitry Gutov <dmitry@gutov.dev> wrote:",
-                                      names=["Dmitry Gutov"])
-    assert "Gutov" not in out and "gutov.dev" not in out
+    out, _ = PIIScrubber().scrub_text("Alex Kestrel <alex@kestrel.dev> wrote:",
+                                      names=["Alex Kestrel"])
+    assert "Kestrel" not in out and "kestrel.dev" not in out
     assert out.count("@") == 1

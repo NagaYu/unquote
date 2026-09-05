@@ -96,3 +96,52 @@ def test_clean_output_is_a_subsequence_of_the_input():
                 pos += 1
             assert pos < len(src), f"clean() emitted a line not present in the input: {line!r}"
             pos += 1
+
+
+# --- scripts with no Latin-shaped cues ---------------------------------------
+# The weight-free backend is what runs for anyone who installs without a
+# checkpoint, so its failures are the project's failures. It used to relabel a
+# body line as ATTRIBUTION purely because a quoted line followed it: none of the
+# Latin BODY cues fire on Arabic/Hebrew/Thai, so the transition prior
+# (ATTRIBUTION -> QUOTE, +3.0) won. The body line was then deleted.
+
+@pytest.mark.parametrize("script,text", [
+    ("arabic", "مرحبا هذه رسالة قصيرة\n> quoted line"),
+    ("hebrew", "שלום זו הודעה קצרה\n> quoted line"),
+    ("thai", "สวัสดี นี่คือข้อความ\n> quoted line"),
+    ("greek", "Γεια σου, αυτό είναι μήνυμα\n> quoted line"),
+    ("devanagari", "नमस्ते यह एक संदेश है\n> quoted line"),
+    ("cyrillic", "Привет, это сообщение\n> quoted line"),
+])
+def test_heuristic_keeps_body_in_scripts_it_has_no_lexicon_for(script, text):
+    tagger = ZoneTagger.heuristic()
+    pred = tagger.predict(text)
+    assert pred.labels[0] == Zone.BODY, (
+        f"{script}: first line was labelled {pred.labels[0].name}, so "
+        f"clean() would delete it")
+    assert text.split("\n")[0] in tagger.clean(text)
+
+
+def test_heuristic_still_detects_a_real_attribution():
+    """The fix must not be a blanket ban on ATTRIBUTION."""
+    tagger = ZoneTagger.heuristic()
+    pred = tagger.predict("Am 01.01.2024 um 10:00 schrieb Max Muster:\n> zitierter Text")
+    assert pred.labels[0] == Zone.ATTRIBUTION
+
+
+def test_heuristic_never_deletes_body_across_scripts():
+    """Whole-message check: no script may lose body text."""
+    bodies = {
+        "ar": "مرحبا هذه رسالة قصيرة", "he": "שלום זו הודעה קצרה",
+        "th": "สวัสดี นี่คือข้อความ", "el": "Γεια σου, αυτό είναι μήνυμα",
+        "hi": "नमस्ते यह एक संदेश है", "ru": "Привет, это сообщение",
+        "ja": "こんにちは、これはメッセージです", "ko": "안녕하세요, 이것은 메시지입니다",
+        "zh": "你好，这是一条消息", "en": "Hello, this is a message",
+    }
+    tagger = ZoneTagger.heuristic()
+    lost = []
+    for lang, body in bodies.items():
+        for suffix in ["\n> quoted", "\n> quoted\n-- \nName", "\n\n> a\n> b"]:
+            if body not in tagger.clean(body + suffix):
+                lost.append(f"{lang}{suffix!r}")
+    assert not lost, f"heuristic deleted body text for: {lost}"
