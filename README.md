@@ -459,13 +459,33 @@ tagger = ZoneTagger.from_pretrained("NagaYu/unquote-small")   # pulls from the H
 print(tagger.clean(raw_email))
 ```
 
-Optional extras: `train` (torch, tokenizers, datasets), `bench` (talon,
-email-reply-parser, matplotlib), `app` (gradio), `dev` (pytest). For everything:
+Optional extras: `train` (torch, tokenizers, datasets), `bench`
+(email-reply-parser, matplotlib, scikit-learn), `app` (gradio), `dev` (pytest).
+For everything:
 
 ```bash
 git clone https://github.com/NagaYu/unquote && cd unquote
 pip install -e ".[train,export,bench,app,dev]"
 ```
+
+### Installing talon, to reproduce the comparison
+
+talon is not in any extra, because it cannot be installed normally on a current
+Python. It depends on `cchardet`, whose C extension includes `longintrepr.h` —
+a header removed in Python 3.12 — so the build fails outright. Install it
+without its own dependency resolution:
+
+```bash
+pip install --no-deps talon
+pip install "unquote[bench]"
+```
+
+`unquote.baselines.install_talon_shims()` then supplies `cchardet` (backed by
+`chardet`) and the `sklearn.externals.joblib` alias at import time.
+
+That this dance is necessary is not an aside — it is part of what the benchmark
+measures. The rule-based standard is unmaintained, and its ML signature
+classifier no longer loads at all on a modern scikit-learn.
 
 > `from_pretrained` falls back to the weight-free heuristic backend, with a
 > logged warning, if a checkpoint cannot be loaded. Check
