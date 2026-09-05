@@ -34,6 +34,10 @@ model-index:
       - task:
           type: token-classification
           name: Email zone segmentation
+        dataset:
+          type: unquote-zones
+          name: Unquote zone-annotation corpus (held-out test split)
+          split: test
         metrics:
           - type: f1
             name: macro F1 (line-level, gated)
