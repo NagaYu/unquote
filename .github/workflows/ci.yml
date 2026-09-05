@@ -26,7 +26,10 @@ jobs:
           python -m pip install --upgrade pip
           # torch CPU wheels only: CI has no GPU and the CUDA build is ~2 GB.
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -e ".[train,export,bench,dev]"
+          # Not [bench]: talon is unmaintained and its install is fragile.
+          # Nothing under test needs it — unquote.baselines omits any baseline
+          # that will not import, so the suite runs without it.
+          pip install -e ".[train,export,dev]"
 
       - name: Run tests
         # The corpus is not in git (see .gitignore), so the split tests skip
@@ -40,6 +43,30 @@ jobs:
                     tests/test_structure.py \
                     tests/test_multilingual.py \
                     tests/test_robustness.py
+
+  # talon is unmaintained; this job is allowed to fail without blocking the
+  # build, but it tells us when the benchmark baselines have finally broken.
+  baselines:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install with the benchmark extra
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[bench,dev]"
+      - name: Can the rule-based baselines still be constructed?
+        run: |
+          python -c "
+          from unquote import baselines as B
+          B.install_talon_shims()
+          print(sorted(B.available_baselines()))
+          for k, v in B.BASELINE_STATUS.items():
+              print(f'{k}: {v[:120]}')
+          "
 
   lint:
     runs-on: ubuntu-latest
