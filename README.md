@@ -573,3 +573,6 @@ This repository is public for evaluation only; no licence to use, copy,
 modify, or distribute is granted. The project is available for
 acquisition or licensing — contact via
 https://nagayu-portfolio.nagayu.workers.dev/en
+
+Archive content is quoted under the terms of the public archives it
+came from; see `DATA_PROTOCOL.md`.

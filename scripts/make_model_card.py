@@ -120,7 +120,7 @@ def build_card(repo_id: str, results_path: Path, model_dir: Path) -> str:
     zero_best = max(zero) if zero else g.get("token_reduction", 0.0)
 
     return f"""---
-license: apache-2.0
+license: other
 language:
   - en
   - de
@@ -331,8 +331,8 @@ structure-preserving, so the tagging task is unchanged.
 Code, benchmark harness, dataset builder and the four guarantee tests:
 <https://github.com/NagaYu/unquote>
 
-Licensed Apache-2.0. Archive content remains under the terms of the archives it
-came from.
+Proprietary — Copyright (c) 2026 Yuta Nagao, all rights reserved. Archive
+content remains under the terms of the archives it came from.
 """
 
 
