@@ -1,5 +1,5 @@
 ---
-license: apache-2.0
+license: other
 language:
   - en
   - de
@@ -36,7 +36,6 @@ metrics:
 
 [![tests](https://github.com/NagaYu/unquote/actions/workflows/ci.yml/badge.svg)](https://github.com/NagaYu/unquote/actions/workflows/ci.yml)
 [![model on HF](https://img.shields.io/badge/%F0%9F%A4%97%20model-unquote--small-yellow)](https://huggingface.co/NagaYu/unquote-small)
-[![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
 
 **Strip the quoted history off an email without ever eating the part you wrote.**
@@ -569,5 +568,8 @@ claim with no code behind it fails the build.
 
 ## License
 
-Apache-2.0. Archive content is quoted under the terms of the public archives it
-came from; see `DATA_PROTOCOL.md`.
+Proprietary — Copyright (c) 2026 Yuta Nagao, all rights reserved.
+This repository is public for evaluation only; no licence to use, copy,
+modify, or distribute is granted. The project is available for
+acquisition or licensing — contact via
+https://nagayu-portfolio.nagayu.workers.dev/en
